@@ -1,0 +1,40 @@
+
+
+Q1. 
+
+
+monkey="door"; box="window"; banana="middle"; on_box=False; has_banana=False
+print("Initial: monkey at",monkey,"box at",box,"banana at",banana)
+print("1. Monkey walks to the box.")
+monkey=box
+print("2. Monkey pushes the box below the banana.")
+box=banana; monkey=banana
+print("3. Monkey climbs onto the box.")
+on_box=True
+print("4. Monkey grasps the banana.")
+has_banana=True
+print("Goal achieved:",has_banana)
+
+
+
+Q2.
+
+graph={"A":["B","C"],"B":["D","E"],"C":["F","G"],"D":["H","I"],"E":[],"F":["K"],"G":[],"H":[],"I":[],"K":[]}
+goal="G"
+def dls(node, depth, path):
+    print(node,end=" ")
+    if node==goal: return path+[node]
+    if depth==0: return None
+    for nxt in graph.get(node,[]):
+        if nxt not in path:
+            result=dls(nxt,depth-1,path+[node])
+            if result: return result
+    return None
+for limit in range(10):
+    print("
+Depth limit",limit,":",end=" ")
+    result=dls("A",limit,[])
+    if result: print("
+Goal path:"," -> ".join(result)); break
+else: print("Goal not found")
+

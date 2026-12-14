@@ -1,0 +1,69 @@
+
+
+Q1. 
+def winner(b):
+    lines=[(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+    for a,c,d in lines:
+        if b[a] != " " and b[a]==b[c]==b[d]: return b[a]
+    return None
+
+def minimax(b, maximizing, alpha, beta):
+    w=winner(b)
+    if w=="X": return 1
+    if w=="O": return -1
+    if " " not in b: return 0
+    if maximizing:
+        value=-float("inf")
+        for i in range(9):
+            if b[i]==" ":
+                b[i]="X"; value=max(value,minimax(b,False,alpha,beta)); b[i]=" "
+                alpha=max(alpha,value)
+                if alpha>=beta: break
+        return value
+    value=float("inf")
+    for i in range(9):
+        if b[i]==" ":
+            b[i]="O"; value=min(value,minimax(b,True,alpha,beta)); b[i]=" "
+            beta=min(beta,value)
+            if alpha>=beta: break
+    return value
+
+board=[" "]*9
+while True:
+    best=-float("inf"); move=None
+    for i in range(9):
+        if board[i]==" ":
+            board[i]="X"; score=minimax(board,False,-float("inf"),float("inf")); board[i]=" "
+            if score>best: best,move=score,i
+    board[move]="X"
+    print("
+".join("|".join(board[i:i+3]) for i in (0,3,6)))
+    if winner(board)=="X": print("Computer wins"); break
+    if " " not in board: print("Draw"); break
+    p=int(input("Enter O position 0-8: "))
+    if p not in range(9) or board[p]!=" ": print("Invalid"); continue
+    board[p]="O"
+    if winner(board)=="O": print("You win"); break
+    if " " not in board: print("Draw"); break
+
+
+
+Q2. 
+
+responses = {
+    "hello": "Hello! How can I help you?",
+    "hi": "Hi! Ask me something.",
+    "name": "I am a simple Python chatbot.",
+    "course": "This is an AI practical chatbot demonstration.",
+    "bye": "Goodbye! Have a nice day."
+}
+print("Chatbot: Type 'bye' to exit.")
+while True:
+    message = input("You: ").lower().strip()
+    if message == "bye":
+        print("Bot:", responses["bye"])
+        break
+    answer = next((v for k, v in responses.items() if k in message),
+                  "Sorry, I do not understand. Please ask another question.")
+    print("Bot:", answer)
+

@@ -1,0 +1,35 @@
+
+
+Q1. 
+
+import string
+
+text = input("Enter a string: ")
+clean_text = text.translate(str.maketrans("", "", string.punctuation))
+print("String without punctuation:", clean_text)
+
+
+Q2. 
+
+graph = {1: [2, 3, 4], 2: [1, 4, 5], 3: [1, 4], 4: [1, 2, 3, 7], 5: [2, 6, 7], 6: [5, 7], 7: [4, 5, 6]}
+start, goal = 2, 7
+stack = [start]
+parent = {start: None}
+visited = set()
+while stack:
+    node = stack.pop()
+    if node in visited: continue
+    visited.add(node)
+    print("Visiting:", node)
+    if node == goal: break
+    # Reverse keeps the left/first neighbour explored first
+    for nxt in reversed(graph.get(node, [])):
+        if nxt not in parent:
+            parent[nxt] = node
+            stack.append(nxt)
+if goal in visited:
+    path=[]; node=goal
+    while node is not None: path.append(node); node=parent[node]
+    print("DFS path:", " -> ".join(map(str, path[::-1])))
+else: print("Goal not found")
+

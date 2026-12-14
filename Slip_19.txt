@@ -1,0 +1,54 @@
+
+
+Q1. 
+
+word = "python"  
+word = word.lower()
+guessed = set()
+wrong = 0
+limit = 6
+while wrong < limit and set(word) - guessed:
+    print("Word:", " ".join(ch if ch in guessed else "_" for ch in word))
+    ch = input("Guess one letter: ").lower()
+    if len(ch) != 1 or not ch.isalpha():
+        print("Enter one alphabet only")
+        continue
+    if ch in guessed:
+        print("Already guessed")
+    elif ch in word:
+        guessed.add(ch)
+        print("Correct!")
+    else:
+        guessed.add(ch)
+        wrong += 1
+        print("Wrong! Attempts left:", limit - wrong)
+if not (set(word) - guessed):
+    print("You win! Word:", word)
+else:
+    print("You lose! Word was:", word)
+
+
+
+Q2.
+
+import heapq
+graph={'A': [('B', 2), ('E', 3)], 'B': [('A', 2), ('C', 1), ('F', 9)], 'C': [('B', 1)], 'E': [('A', 3), ('D', 6)], 'D': [('E', 6), ('F', 1)], 'F': [('B', 9), ('D', 1)]}
+h={'A': 11, 'B': 6, 'C': 99, 'E': 7, 'D': 1, 'F': 0}
+start, goal='A', 'F'
+open_heap=[(h[start],0,start)]
+parent={start:None}; best={start:0}
+while open_heap:
+    f,g,node=heapq.heappop(open_heap)
+    if g!=best[node]: continue
+    if node==goal: break
+    for nxt,cost in graph.get(node,[]):
+        ng=g+cost
+        if ng<best.get(nxt,float("inf")):
+            best[nxt]=ng; parent[nxt]=node
+            heapq.heappush(open_heap,(ng+h[nxt],ng,nxt))
+if goal in parent:
+    path=[]; node=goal
+    while node is not None: path.append(node); node=parent[node]
+    print("Path:"," -> ".join(path[::-1])); print("Total cost:",best[goal])
+else: print("No path found")
+

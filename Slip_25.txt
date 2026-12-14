@@ -1,0 +1,52 @@
+
+
+Q1. 
+
+info={
+ "name":"My name is Student.", "course":"I am studying M.Sc. Computer Science.",
+ "college":"My college is __________.", "university":"Savitribai Phule Pune University.",
+ "subject":"My subject is Artificial Intelligence.", "teacher":"My teacher is __________."
+}
+print("College Information Bot. Type exit to stop.")
+while True:
+    q=input("You: ").lower()
+    if q=="exit": print("Bot: Thank you!"); break
+    answer=next((v for k,v in info.items() if k in q),"Bot: Sorry, information not available.")
+    print("Bot:",answer)
+
+
+
+Q2. 
+import heapq
+start=(1,2,3,4,0,6,7,5,8)  # 0 represents blank; edit initial state
+goal=(1,2,3,4,5,6,7,8,0)
+def h(s):
+    total=0
+    for i,v in enumerate(s):
+        if v:
+            j=goal.index(v); total+=abs(i//3-j//3)+abs(i%3-j%3)
+    return total
+def neighbours(s):
+    z=s.index(0); r,c=divmod(z,3)
+    for dr,dc in ((1,0),(-1,0),(0,1),(0,-1)):
+        nr,nc=r+dr,c+dc
+        if 0<=nr<3 and 0<=nc<3:
+            j=nr*3+nc; t=list(s); t[z],t[j]=t[j],t[z]
+            yield tuple(t)
+open_list=[(h(start),0,start)]; parent={start:None}; cost={start:0}
+while open_list:
+    _,g,s=heapq.heappop(open_list)
+    if s==goal: break
+    if g!=cost[s]: continue
+    for t in neighbours(s):
+        ng=g+1
+        if ng<cost.get(t,float("inf")):
+            cost[t]=ng; parent[t]=s; heapq.heappush(open_list,(ng+h(t),ng,t))
+if s==goal:
+    path=[]
+    while s is not None: path.append(s); s=parent[s]
+    for state in path[::-1]:
+        for i in range(0,9,3): print(state[i:i+3])
+        print()
+else: print("No solution")
+

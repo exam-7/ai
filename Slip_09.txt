@@ -1,0 +1,62 @@
+
+
+Q1. 
+
+import heapq
+start=(1,2,3,4,0,6,7,5,8)  # 0 represents blank; edit initial state
+goal=(1,2,3,4,5,6,7,8,0)
+def h(s):
+    total=0
+    for i,v in enumerate(s):
+        if v:
+            j=goal.index(v); total+=abs(i//3-j//3)+abs(i%3-j%3)
+    return total
+def neighbours(s):
+    z=s.index(0); r,c=divmod(z,3)
+    for dr,dc in ((1,0),(-1,0),(0,1),(0,-1)):
+        nr,nc=r+dr,c+dc
+        if 0<=nr<3 and 0<=nc<3:
+            j=nr*3+nc; t=list(s); t[z],t[j]=t[j],t[z]
+            yield tuple(t)
+open_list=[(h(start),0,start)]; parent={start:None}; cost={start:0}
+while open_list:
+    _,g,s=heapq.heappop(open_list)
+    if s==goal: break
+    if g!=cost[s]: continue
+    for t in neighbours(s):
+        ng=g+1
+        if ng<cost.get(t,float("inf")):
+            cost[t]=ng; parent[t]=s; heapq.heappush(open_list,(ng+h(t),ng,t))
+if s==goal:
+    path=[]
+    while s is not None: path.append(s); s=parent[s]
+    for state in path[::-1]:
+        for i in range(0,9,3): print(state[i:i+3])
+        print()
+else: print("No solution")
+
+
+
+Q2.
+
+
+from collections import deque
+A, B = 5, 7       # jug capacities; change to 4, 3 for the other slip
+TARGET = 4        # target amount in second jug; change to 2 for 4/3 case
+start=(0,0)
+queue=deque([start]); parent={start:None}
+while queue:
+    x,y=queue.popleft()
+    if y==TARGET: break
+    states=[(A,y),(x,B),(0,y),(x,0),
+            (x-min(x,B-y), y+min(x,B-y)),
+            (x+min(y,A-x), y-min(y,A-x))]
+    for s in states:
+        if s not in parent:
+            parent[s]=(x,y); queue.append(s)
+if y==TARGET:
+    path=[]; s=(x,y)
+    while s is not None: path.append(s); s=parent[s]
+    for state in path[::-1]: print(state)
+else: print("Target cannot be reached")
+

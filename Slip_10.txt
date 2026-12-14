@@ -1,0 +1,42 @@
+
+
+Q1. 
+
+from itertools import permutations
+# Generic alphametic solver. Example: TWO + TWO = FOUR
+words = ["TWO", "TWO", "FOUR"]
+letters = sorted(set("".join(words)))
+leading = {w[0] for w in words}
+if len(letters) > 10:
+    print("Too many distinct letters")
+else:
+    for digits in permutations(range(10), len(letters)):
+        m=dict(zip(letters,digits))
+        if any(m[ch]==0 for ch in leading): continue
+        a=int("".join(str(m[c]) for c in words[0]))
+        b=int("".join(str(m[c]) for c in words[1]))
+        c=int("".join(str(m[x]) for x in words[2]))
+        if a+b==c:
+            print(m); print(a, "+", b, "=", c); break
+    else: print("No solution found")
+
+
+
+Q2. 
+responses = {
+    "hello": "Hello! How can I help you?",
+    "hi": "Hi! Ask me something.",
+    "name": "I am a simple Python chatbot.",
+    "course": "This is an AI practical chatbot demonstration.",
+    "bye": "Goodbye! Have a nice day."
+}
+print("Chatbot: Type 'bye' to exit.")
+while True:
+    message = input("You: ").lower().strip()
+    if message == "bye":
+        print("Bot:", responses["bye"])
+        break
+    answer = next((v for k, v in responses.items() if k in message),
+                  "Sorry, I do not understand. Please ask another question.")
+    print("Bot:", answer)
+

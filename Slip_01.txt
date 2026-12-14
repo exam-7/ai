@@ -1,0 +1,39 @@
+
+
+Q1. 
+
+def f(x): return -x*x + 4*x
+x=float(input("Initial x: ")); step=0.1
+while True:
+    candidates=[x-step,x+step]
+    best=max(candidates,key=f)
+    if f(best)<=f(x): break
+    x=best
+print("Maximum approximately at x =",x)
+print("Maximum value =",f(x))
+
+
+Q2. 
+
+graph = {1: [2, 3], 2: [1, 4, 5], 3: [1, 6, 7], 4: [2, 8], 5: [2, 8], 6: [3, 8], 7: [3, 8], 8: [4, 5, 6, 7]}
+start, goal = 1, 8
+stack = [start]
+parent = {start: None}
+visited = set()
+while stack:
+    node = stack.pop()
+    if node in visited: continue
+    visited.add(node)
+    print("Visiting:", node)
+    if node == goal: break
+    # Reverse keeps the left/first neighbour explored first
+    for nxt in reversed(graph.get(node, [])):
+        if nxt not in parent:
+            parent[nxt] = node
+            stack.append(nxt)
+if goal in visited:
+    path=[]; node=goal
+    while node is not None: path.append(node); node=parent[node]
+    print("DFS path:", " -> ".join(map(str, path[::-1])))
+else: print("Goal not found")
+

@@ -1,0 +1,39 @@
+
+
+Q1.
+
+def f(x): return -x*x + 4*x
+x=float(input("Initial x: ")); step=0.1
+while True:
+    nxt=max([x-step,x+step],key=f)
+    if f(nxt)<=f(x): break
+    x=nxt
+print("Maximum at x approximately",x,"with value",f(x))
+
+
+
+
+Q2. 
+
+import heapq
+# graph stores (neighbour, edge_cost)
+graph={'A': [('B', 9), ('C', 4), ('D', 7)], 'B': [('A', 9), ('E', 11)], 'C': [('A', 4), ('E', 17), ('F', 12)], 'D': [('A', 7), ('F', 14)], 'E': [('B', 11), ('C', 17), ('G', 5)], 'F': [('C', 12), ('D', 14), ('G', 9)], 'G': [('E', 5), ('F', 9)]}
+h={'A': 21, 'B': 14, 'C': 18, 'D': 18, 'E': 5, 'F': 8, 'G': 0}
+start, goal='A', 'G'
+open_heap=[(h[start],0,start)]
+parent={start:None}; best={start:0}
+while open_heap:
+    f,g,node=heapq.heappop(open_heap)
+    if g!=best[node]: continue
+    if node==goal: break
+    for nxt,cost in graph.get(node,[]):
+        ng=g+cost
+        if ng<best.get(nxt,float("inf")):
+            best[nxt]=ng; parent[nxt]=node
+            heapq.heappush(open_heap,(ng+h[nxt],ng,nxt))
+if goal in parent:
+    path=[]; node=goal
+    while node is not None: path.append(node); node=parent[node]
+    print("Path:"," -> ".join(path[::-1])); print("Total cost:",best[goal])
+else: print("No path found")
+

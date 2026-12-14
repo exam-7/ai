@@ -1,0 +1,42 @@
+
+
+Q1.
+
+
+start=input("Enter start string: ")
+goal=input("Enter goal string: ")
+current=list(start)
+# At each step, fix the leftmost position that differs from the goal.
+for i in range(min(len(current),len(goal))):
+    if current[i]!=goal[i]:
+        current[i]=goal[i]
+        print("Action: replace position",i,"->", "".join(current))
+if len(current)<len(goal):
+    current.extend(goal[len(current):]); print("Action: append missing characters")
+elif len(current)>len(goal):
+    current=current[:len(goal)]; print("Action: remove extra characters")
+print("Result:","".join(current))
+
+
+
+Q2.
+from collections import deque
+A, B = 4, 3       # jug capacities; change to 4, 3 for the other slip
+TARGET = 2        # target amount in second jug; change to 2 for 4/3 case
+start=(0,0)
+queue=deque([start]); parent={start:None}
+while queue:
+    x,y=queue.popleft()
+    if y==TARGET: break
+    states=[(A,y),(x,B),(0,y),(x,0),
+            (x-min(x,B-y), y+min(x,B-y)),
+            (x+min(y,A-x), y-min(y,A-x))]
+    for s in states:
+        if s not in parent:
+            parent[s]=(x,y); queue.append(s)
+if y==TARGET:
+    path=[]; s=(x,y)
+    while s is not None: path.append(s); s=parent[s]
+    for state in path[::-1]: print(state)
+else: print("Target cannot be reached")
+

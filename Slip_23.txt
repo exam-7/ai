@@ -1,0 +1,35 @@
+
+
+Q1. 
+
+def hanoi(n, source, auxiliary, destination):
+    if n==1:
+        print("Move disk 1 from", source, "to", destination); return
+    hanoi(n-1, source, destination, auxiliary)
+    print("Move disk", n, "from", source, "to", destination)
+    hanoi(n-1, auxiliary, source, destination)
+n=int(input("Enter number of disks: "))
+hanoi(n,"A","B","C")
+print("Minimum moves:", 2**n-1)
+
+
+
+
+Q2. 
+from itertools import permutations
+words = ["SEND", "MORE", "MONEY"]
+letters = sorted(set("".join(words)))
+leading = {w[0] for w in words}
+if len(letters) > 10:
+    print("Too many distinct letters")
+else:
+    for digits in permutations(range(10), len(letters)):
+        m=dict(zip(letters,digits))
+        if any(m[ch]==0 for ch in leading): continue
+        a=int("".join(str(m[c]) for c in words[0]))
+        b=int("".join(str(m[c]) for c in words[1]))
+        c=int("".join(str(m[x]) for x in words[2]))
+        if a+b==c:
+            print(m); print(a, "+", b, "=", c); break
+    else: print("No solution found")
+

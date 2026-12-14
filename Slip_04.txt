@@ -1,0 +1,56 @@
+
+
+Q1. 
+
+word = "python"  
+word = word.lower()
+guessed = set()
+wrong = 0
+limit = 6
+while wrong < limit and set(word) - guessed:
+    print("Word:", " ".join(ch if ch in guessed else "_" for ch in word))
+    ch = input("Guess one letter: ").lower()
+    if len(ch) != 1 or not ch.isalpha():
+        print("Enter one alphabet only")
+        continue
+    if ch in guessed:
+        print("Already guessed")
+    elif ch in word:
+        guessed.add(ch)
+        print("Correct!")
+    else:
+        guessed.add(ch)
+        wrong += 1
+        print("Wrong! Attempts left:", limit - wrong)
+if not (set(word) - guessed):
+    print("You win! Word:", word)
+else:
+    print("You lose! Word was:", word)
+
+
+
+Q2. 
+
+from collections import deque
+
+graph = {1: [2, 3], 2: [1, 4, 5], 3: [1, 6, 7], 4: [2, 8], 5: [2, 8], 6: [3, 8], 7: [3, 8], 8: [4, 5, 6, 7]}
+start, goal = 1, 8
+queue = deque([start])
+parent = {start: None}
+visited = set()
+while queue:
+    node = queue.popleft()
+    if node in visited: continue
+    visited.add(node)
+    print("Visiting:", node)
+    if node == goal: break
+    for nxt in graph.get(node, []):
+        if nxt not in parent:
+            parent[nxt] = node
+            queue.append(nxt)
+if goal in visited:
+    path=[]; node=goal
+    while node is not None: path.append(node); node=parent[node]
+    print("BFS path:", " -> ".join(map(str, path[::-1])))
+else: print("Goal not found")
+

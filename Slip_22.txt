@@ -1,0 +1,45 @@
+
+
+Q1. 
+
+def alpha_beta(depth, index, maximizing, values, alpha, beta):
+    if depth == 3: return values[index]
+    if maximizing:
+        best = float("-inf")
+        for i in range(2):
+            best = max(best, alpha_beta(depth+1, index*2+i, False, values, alpha, beta))
+            alpha = max(alpha, best)
+            if beta <= alpha: break
+        return best
+    else:
+        best = float("inf")
+        for i in range(2):
+            best = min(best, alpha_beta(depth+1, index*2+i, True, values, alpha, beta))
+            beta = min(beta, best)
+            if beta <= alpha: break
+        return best
+
+leaves = [3, 5, 6, 9, 1, 2, 0, -1]
+print("Best value:", alpha_beta(0, 0, True, leaves, float("-inf"), float("inf")))
+
+
+
+Q2.
+
+responses = {
+    "hello": "Hello! How can I help you?",
+    "hi": "Hi! Ask me something.",
+    "name": "I am a simple Python chatbot.",
+    "course": "This is an AI practical chatbot demonstration.",
+    "bye": "Goodbye! Have a nice day."
+}
+print("Chatbot: Type 'bye' to exit.")
+while True:
+    message = input("You: ").lower().strip()
+    if message == "bye":
+        print("Bot:", responses["bye"])
+        break
+    answer = next((v for k, v in responses.items() if k in message),
+                  "Sorry, I do not understand. Please ask another question.")
+    print("Bot:", answer)
+

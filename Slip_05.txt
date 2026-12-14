@@ -1,0 +1,40 @@
+
+
+Q1. 
+
+import nltk
+from nltk.stem import WordNetLemmatizer
+
+nltk.download("wordnet", quiet=True)
+nltk.download("omw-1.4", quiet=True)
+lemmatizer = WordNetLemmatizer()
+words = input("Enter words separated by spaces: ").split()
+for word in words:
+    print(word, "->", lemmatizer.lemmatize(word, pos="v"))
+
+
+
+Q2.
+from collections import deque
+
+graph = {1: [2, 4], 2: [3], 3: [4, 5, 6], 4: [2], 5: [7, 8], 6: [8], 7: [8], 8: []}
+start, goal = 1, 8
+queue = deque([start])
+parent = {start: None}
+visited = set()
+while queue:
+    node = queue.popleft()
+    if node in visited: continue
+    visited.add(node)
+    print("Visiting:", node)
+    if node == goal: break
+    for nxt in graph.get(node, []):
+        if nxt not in parent:
+            parent[nxt] = node
+            queue.append(nxt)
+if goal in visited:
+    path=[]; node=goal
+    while node is not None: path.append(node); node=parent[node]
+    print("BFS path:", " -> ".join(map(str, path[::-1])))
+else: print("Goal not found")
+
